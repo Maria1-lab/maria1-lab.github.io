@@ -329,3 +329,4 @@ em{font-family:var(--serif);font-style:italic}
 }
 @media (max-width:560px){.process,.duo{grid-template-columns:1fr}.wall{columns:1}.quote.big p{font-size:1.5rem}}
 @media (min-width:1200px){.wall{columns:4}.quote p{font-size:1.3rem}.quote.big p{font-size:1.6rem}.full .head h2{font-size:clamp(2.2rem,3.4vw,3.2rem)}}
+@media (max-width:560px){.proof,.story,.metric{min-width:0}.slide{grid-template-columns:minmax(0,1fr)}.metric{padding-left:12px;padding-right:8px}.metric b{font-size:1.45rem}.metric small{overflow-wrap:anywhere}}
