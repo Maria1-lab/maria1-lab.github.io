@@ -330,3 +330,13 @@ em{font-family:var(--serif);font-style:italic}
 @media (max-width:560px){.process,.duo{grid-template-columns:1fr}.wall{columns:1}.quote.big p{font-size:1.5rem}}
 @media (min-width:1200px){.wall{columns:4}.quote p{font-size:1.3rem}.quote.big p{font-size:1.6rem}.full .head h2{font-size:clamp(2.2rem,3.4vw,3.2rem)}}
 @media (max-width:560px){.proof,.story,.metric{min-width:0}.slide{grid-template-columns:minmax(0,1fr)}.metric{padding-left:12px;padding-right:8px}.metric b{font-size:1.45rem}.metric small{overflow-wrap:anywhere}}
+.full .head .lede{max-width:760px;font-size:1rem;opacity:.9;margin-top:6px}
+.infos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin-top:22px}
+.infos a{display:flex;flex-direction:column;gap:4px;color:inherit;text-decoration:none}
+.infos .frame{display:block;background:#fff;border-radius:14px;padding:6px;box-shadow:var(--shadow);aspect-ratio:6/7;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1);margin-bottom:6px}
+.infos .frame img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:9px}
+.infos a:hover .frame{transform:translateY(-6px)}
+.infos b{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-ink)}
+.infos small{font-size:.82rem;color:var(--brown-mid)}
+@media (max-height:820px) and (min-width:900px){.infos .frame{aspect-ratio:1/1}}
+@media (max-width:900px){.infos{grid-template-columns:repeat(2,minmax(0,1fr))}.infos a:last-child{grid-column:1/-1;max-width:50%}}
