@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
-<link rel="stylesheet" href="assets/v2.css?v=2">
+<link rel="stylesheet" href="assets/v2.css?v=7">
 </head>
 <body>
 
@@ -327,9 +327,23 @@
   </div>
 </section>
 
+<section class="slide full dark" id="carousels" data-chapter="Design" data-title="Carousels">
+  <div class="head">
+    <p class="kicker rv">Design 03 · Carousels</p>
+    <h2 class="rv d1">Carousels I <em>designed</em>.</h2>
+  </div>
+  <div class="cars rv d2">
+    <button type="button" class="car" data-set="iron" data-n="8" data-name="Iron har doosray din"><span class="frame"><img src="assets/c-iron-1.jpg" alt="Carousel cover: Iron har doosray din"><i>8 slides</i></span></button>
+    <button type="button" class="car" data-set="gpt" data-n="6" data-name="ChatGPT vs Claude"><span class="frame"><img src="assets/c-gpt-1.jpg" alt="Carousel cover: ChatGPT vs Claude"><i>6 slides</i></span></button>
+    <button type="button" class="car" data-set="learn" data-n="9" data-name="I made AI teach me instead"><span class="frame"><img src="assets/c-learn-1.jpg" alt="Carousel cover: I made AI teach me instead"><i>9 slides</i></span></button>
+    <button type="button" class="car" data-set="race" data-n="5" data-name="The AI race has changed"><span class="frame"><img src="assets/c-race-1.jpg" alt="Carousel cover: The AI race has changed"><i>5 slides</i></span></button>
+  </div>
+  <p class="foot rv d3">Click a cover to swipe through.</p>
+</section>
+
 <section class="slide full" id="infographics" data-chapter="Design" data-title="Infographics">
   <div class="head">
-    <p class="kicker rv">Design 03 · Information design</p>
+    <p class="kicker rv">Design 04 · Information design</p>
     <h2 class="rv d1">Complex systems, made <em>easy to read</em>: an infographic series for medspa owners.</h2>
     <p class="lede rv d2">I mapped each CRM workflow, wrote the copy and designed the layouts in Figma with Claude. One visual system across the series; every post ends on a clear call to action.</p>
   </div>
@@ -471,6 +485,36 @@
     if(['ArrowDown','PageDown'].includes(e.key))t=Math.min(active+1,slides.length-1);
     if(['ArrowUp','PageUp'].includes(e.key))t=Math.max(active-1,0);
     if(t!==null){e.preventDefault();slides[t].scrollIntoView({behavior:'smooth'});}
+  });
+})();
+</script>
+<dialog class="viewer" id="viewer" aria-labelledby="vname">
+  <div class="vbar"><span id="vname"></span><span id="vcount" aria-live="polite"></span><button type="button" id="vclose" aria-label="Close carousel">Close</button></div>
+  <div class="strip" id="strip" tabindex="0"></div>
+  <button type="button" class="vnav prev" id="vprev" aria-label="Previous slide">←</button>
+  <button type="button" class="vnav next" id="vnext" aria-label="Next slide">→</button>
+</dialog>
+
+<script>
+(function(){
+  const v=document.getElementById('viewer'),strip=document.getElementById('strip'),$=id=>document.getElementById(id);
+  let n=0,want=0;
+  const at=()=>Math.round(strip.scrollLeft/strip.clientWidth);
+  const paint=()=>{const i=at();$('vcount').textContent=(i+1)+' / '+n;$('vprev').disabled=i===0;$('vnext').disabled=i===n-1;};
+  const go=d=>{want=Math.max(0,Math.min(n-1,want+d));strip.scrollTo({left:want*strip.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});};
+  document.querySelectorAll('.car').forEach(c=>c.addEventListener('click',()=>{
+    n=+c.dataset.n;$('vname').textContent=c.dataset.name;
+    strip.innerHTML=Array.from({length:n},(_,i)=>'<div><img src="assets/c-'+c.dataset.set+'-'+(i+1)+'.jpg" alt="'+c.dataset.name+', slide '+(i+1)+' of '+n+'"></div>').join('');
+    want=0;v.showModal();strip.scrollLeft=0;paint();strip.focus({preventScroll:true});
+  }));
+  strip.addEventListener('scroll',paint,{passive:true});
+  strip.addEventListener('scrollend',()=>{want=at();});
+  $('vprev').onclick=()=>go(-1);$('vnext').onclick=()=>go(1);$('vclose').onclick=()=>v.close();
+  v.addEventListener('click',e=>{if(e.target===v||e.target.parentNode===strip)v.close();});
+  v.addEventListener('keydown',e=>{
+    e.stopPropagation();
+    if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(1);}
+    if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(-1);}
   });
 })();
 </script>
